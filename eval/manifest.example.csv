@@ -1,0 +1,5 @@
+path,reference,expected_languages,category,expected_turns
+clips/cs_01.wav,how do you say where is the train station in Spanish,en,code_switch,1
+clips/cs_02.wav,is it je voudrais or je veux when I order coffee,en|fr,code_switch,1
+clips/la_01.wav,dónde está la estación,es,learner_attempt,1
+clips/hz_01.wav,me gustaría un café por favor,es,hesitant,1
