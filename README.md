@@ -61,9 +61,7 @@ voice agents: it decides end of turn itself and handles code-switching natively.
 product code-switching is the core requirement: "how do you say *gare* in English?" puts two
 languages in one sentence.
 
-**Steering, not locking, the language.** STT gets `language_codes=[en, <target>]`. That
-biases recognition toward the two languages in play but still lets the model switch between
-them, and it reports a `language_code` per turn, which the practice check uses.
+**Steering, not locking, the language.** STT gets `language_codes=[en, <target>]`. During a practice turn, recognition is locked to the target language, because a short phrase inside an English conversation tended to be tagged and spelled as English. It switches back after the attempt, and the match score, not the language tag, decides the result.
 
 **More patience while the learner practices.** Normal conversation uses a 1,000 ms maximum
 turn silence. When the agent asks the learner to repeat a phrase, the `start_practice` tool
@@ -86,6 +84,8 @@ segments.
 (accents and punctuation ignored, score capped by the share of words heard intact). It is an
 intelligibility check, "would a listener understand you", not a phoneme-level pronunciation
 score, and the tutor is told not to claim more than that.
+
+**Not scoring non-attempts.** Early logs showed the agent scoring anything said after a phrase, like 'slower please', as a failed attempt. A turn that shares no words with the phrase and has low character similarity now counts as moving on; it is logged as practice_skipped and reported separately.
 
 **LLM.** LLM Gateway, set to `gemma-4-31b` with `LLM_MODEL`. The code default is
 `claude-haiku-4-5-20251001`, but this account cannot call that model (the gateway returns
