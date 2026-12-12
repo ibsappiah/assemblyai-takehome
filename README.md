@@ -111,9 +111,10 @@ Practice: 3 attempts, all clear; 2 turns that weren't attempts were skipped.
 Caught mistakes (earlier sessions):
 - "La cuenta, por favor" heard as "La punch at forward": not yet, 25. Retry: clear, 100.
 - "Cuánto cuesta" across three tries: 0, 50, then 79 (close).
+
 These ran with the lock on: "La punch at forward" shows a wrong attempt was not forced into Spanish spelling, which partly answers the locking trade-off.
 
-The measured p95 was 2,867 ms. I'd propose p95 voice-to-voice under 3 seconds as a starting target to agree with the customer, and the margin is thin.
+Small sample: 14 turns and 3 attempts in the final run. The measured p95 was 2,867 ms. I'd propose p95 voice-to-voice under 3 seconds as a starting target to agree with the customer, and the margin is thin.
 
 ## Configuration
 
