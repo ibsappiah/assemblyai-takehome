@@ -17,7 +17,9 @@ criteria agreed before any testing starts.
 
 Written thresholds the customer signs off on, for example: code-switched WER at or below
 the incumbent's, premature cut-offs on hesitant learners cut by half, p95 voice-to-voice
-latency under a target, cost per learner minute no higher than today.
+latency under a target, cost per learner minute no higher than today. Measure the
+incumbent's baseline on the same clips first. Plan a two-week proof of concept with
+owners, exit criteria agreed in advance, and a decision date.
 
 ## 3. Test on their audio
 
@@ -33,6 +35,7 @@ latency under a target, cost per learner minute no higher than today.
 
 | Metric | Why it matters here |
 |---|---|
+| False-accept rate | How often a deliberately wrong attempt comes back as correct; the product's worst failure |
 | WER on code-switched turns | The core of the product: two languages in one sentence |
 | Target-phrase accuracy | Did the foreign words come out right, in the right language |
 | Wrong-language rate | Foreign words transcribed as English break the lesson |

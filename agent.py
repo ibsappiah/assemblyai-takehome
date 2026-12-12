@@ -45,8 +45,9 @@ def build_stt(cfg: TutorConfig) -> assemblyai.STT:
         kwargs["keyterms_prompt"] = cfg.keyterms
     return assemblyai.STT(
         model=cfg.stt_model,
-        # Steer toward the two languages in play without locking: the model still
-        # code-switches, and reports language_code per turn.
+        # Steer toward the two languages in play here; practice turns lock to the
+        # target language only. The model still code-switches and reports
+        # language_code per turn when both codes are set.
         language_codes=cfg.stt_language_codes,
         language_detection=True,
         min_turn_silence=cfg.min_turn_silence_ms,
