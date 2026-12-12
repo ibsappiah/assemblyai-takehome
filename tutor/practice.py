@@ -41,8 +41,7 @@ class PracticeResult:
 
     @property
     def language_mismatch(self) -> bool:
-        # Live agent passes detected_language=None during locked practice turns;
-        # this path is kept for the offline eval only.
+        # Unused in the live agent, since practice turns are locked to the target language.
         return bool(
             self.detected_language
             and self.target_language

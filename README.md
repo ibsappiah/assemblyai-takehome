@@ -61,7 +61,7 @@ voice agents: it decides end of turn itself and handles code-switching natively.
 product code-switching is the core requirement: "how do you say *gare* in English?" puts two
 languages in one sentence.
 
-**Steering the language, and locking it during practice.** STT gets `language_codes=[en, <target>]`. During a practice turn, recognition is locked to the target language, because a short phrase inside an English conversation tended to be tagged and spelled as English. It switches back after the attempt, and the match score, not the language tag, decides the result. Trade-off: locking to the target language can bias a wrong word toward the target spelling, the same risk as keyterm boosting. A false-accept test (below) is how I'd measure it.
+**Steering the language, and locking it during practice.** STT gets `language_codes=[en, <target>]`. During a practice turn, recognition is locked to the target language, because a short phrase inside an English conversation tended to be tagged and spelled as English. It switches back after the attempt, and the match score, not the language tag, decides the result. Trade-off: locking to the target language can bias a wrong word toward the target spelling, the same risk as keyterm boosting. A false-accept test (see EVAL.md) is how I'd measure it.
 
 **More patience while the learner practices.** Normal conversation uses a 1,000 ms maximum
 turn silence. When the agent asks the learner to repeat a phrase, the `start_practice` tool
@@ -111,8 +111,9 @@ Practice: 3 attempts, all clear; 2 turns that weren't attempts were skipped.
 Caught mistakes (earlier sessions):
 - "La cuenta, por favor" heard as "La punch at forward": not yet, 25. Retry: clear, 100.
 - "Cuánto cuesta" across three tries: 0, 50, then 79 (close).
+These ran with the lock on: "La punch at forward" shows a wrong attempt was not forced into Spanish spelling, which partly answers the locking trade-off.
 
-Small sample: 14 turns and 3 attempts in the final run. The target I'd agree with a customer is p95 voice-to-voice under 3 seconds.
+The measured p95 was 2,867 ms. I'd propose p95 voice-to-voice under 3 seconds as a starting target to agree with the customer, and the margin is thin.
 
 ## Configuration
 

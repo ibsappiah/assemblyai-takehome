@@ -76,13 +76,6 @@ def summarize(records: list[dict[str, Any]]) -> dict[str, Any]:
 
     practice = [r for r in records if r.get("type") == "practice_result"]
     skipped = [r for r in records if r.get("type") == "practice_skipped"]
-    lang_mismatch = sum(
-        1
-        for p in practice
-        if p.get("detected_language")
-        and p.get("target_language")
-        and p["detected_language"].split("-")[0] != p["target_language"]
-    )
     return {
         "user_turns": len(users),
         "agent_turns": len(agents),
@@ -95,7 +88,6 @@ def summarize(records: list[dict[str, Any]]) -> dict[str, Any]:
         "practice_mean_score": round(statistics.mean(p["score"] for p in practice), 1)
         if practice
         else None,
-        "practice_language_mismatches": lang_mismatch,
     }
 
 
@@ -109,7 +101,6 @@ def print_summary(summary: dict[str, Any]) -> None:
     print(f"\nPractice attempts: {summary['practice_attempts']}  verdicts: {summary['practice_verdicts']}")
     print(f"Practice turns skipped (not an attempt): {summary['practice_skipped']}")
     print(f"Mean match score: {summary['practice_mean_score']}")
-    print(f"Attempts transcribed as a language other than the target: {summary['practice_language_mismatches']}")
 
 
 def main(argv: list[str]) -> int:

@@ -31,7 +31,6 @@ def test_summarize():
     assert s["interrupted_agent_turns"] == 1
     assert s["user_languages"] == {"en": 1, "es": 1}
     assert s["latency"]["voice_to_voice"]["n"] == 2
-    assert s["practice_language_mismatches"] == 1
     assert s["practice_attempts"] == 1
     assert s["practice_skipped"] == 1
     assert s["practice_verdicts"] == {"close": 1}
