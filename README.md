@@ -5,7 +5,7 @@ something in another language, the agent teaches the phrase, has them repeat it,
 feedback based on what it heard. Built entirely on AssemblyAI (speech-to-text, LLM Gateway,
 text-to-speech) with LiveKit Agents handling turn-taking and interruptions.
 
-Video walkthrough: https://drive.google.com/file/d/162C58YZUUv4B6rvzy6e2W3gIA9Q3Tuha/view?usp=sharing
+Video walkthrough: https://drive.google.com/drive/folders/1pZ6RNtZ1_s8G6_eFn21sFAs6Qxjy0s1C?usp=sharing
 
 ## Quick start
 
